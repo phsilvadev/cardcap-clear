@@ -444,9 +444,13 @@ export default function Commerce({
                   draftTouched.current = true;
                 }}
               >
+                {(!cart.loaded || !store) && (
+                  <p role="status">Carregando os dados da compra…</p>
+                )}
                 <label>
                   Nome
                   <input
+                    disabled={!cart.loaded || !store}
                     name="name"
                     required
                     minLength={2}
@@ -461,6 +465,7 @@ export default function Commerce({
                 <label>
                   Telefone com DDD
                   <input
+                    disabled={!cart.loaded || !store}
                     name="phone"
                     required
                     type="tel"
@@ -476,6 +481,7 @@ export default function Commerce({
                 <label>
                   Como deseja receber?
                   <select
+                    disabled={!cart.loaded || !store}
                     value={draft.fulfillment}
                     onChange={(event) =>
                       setDraft({
@@ -497,6 +503,7 @@ export default function Commerce({
                   <label>
                     Endereço completo
                     <input
+                      disabled={!cart.loaded || !store}
                       name="address"
                       required
                       minLength={5}
@@ -512,6 +519,7 @@ export default function Commerce({
                 <label>
                   Observações
                   <textarea
+                    disabled={!cart.loaded || !store}
                     maxLength={500}
                     value={draft.notes}
                     onChange={(event) =>

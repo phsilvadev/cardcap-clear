@@ -31,7 +31,7 @@ Configure os dois segredos no Secret Manager. Use uma chave aleatória forte e e
 ```sh
 firebase functions:secrets:set EVOLUTION_API_KEY --project cardap-e0bf0
 firebase functions:secrets:set EVOLUTION_WEBHOOK_SECRET --project cardap-e0bf0
-firebase deploy --only functions:tenantWhatsAppIntegration,functions:tenantWhatsAppMessaging,functions:whatsAppOrderChanged,functions:whatsAppMessageCreated,functions:evolutionWhatsAppWebhook,firestore:indexes --project cardap-e0bf0
+firebase deploy --only functions:employee-access:tenantWhatsAppIntegration,functions:employee-access:tenantWhatsAppMessaging,functions:employee-access:whatsAppOrderChanged,functions:employee-access:whatsAppMessageCreated,functions:employee-access:evolutionWhatsAppWebhook,firestore:indexes --project cardap-e0bf0
 ```
 
 As Functions chamadas pelo navegador exigem App Check em produção. Configure a chave pública de reCAPTCHA/App Check, autorize o domínio do site e publique também o aplicativo web atualizado. O painel do site continua bloqueado enquanto `CARDAP_PRELAUNCH_ONLY` não for `false`.

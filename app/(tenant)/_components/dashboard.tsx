@@ -29,7 +29,7 @@ export default function DashboardContent({
         role={"status"}
         aria-live={"polite"}
       ></p>
-      <PageBehavior tenant={tenant} />
+      <PageBehavior tenant={tenant} storeId={storeId} />
     </>
   );
 }

@@ -33,7 +33,7 @@ firebase deploy --only firestore:rules,firestore:indexes,storage --project carda
 firebase deploy --only functions:employee-access --project cardap-e0bf0
 ```
 
-A publicação de toda a codebase inclui as Functions Pix e exige os segredos abaixo. Para publicar inicialmente só o checkout presencial e funções sem segredos, selecione explicitamente os nomes desejados, por exemplo `functions:publicCheckout,functions:publicStorefront,functions:tenantStoreSearchUpdated,functions:tenantSaveProfile`, preservando as funções existentes.
+A publicação de toda a codebase inclui as Functions Pix e exige os segredos abaixo. Para publicar inicialmente só o checkout presencial e funções sem segredos, selecione explicitamente os nomes desejados, por exemplo `functions:employee-access:publicCheckout,functions:employee-access:publicStorefront,functions:employee-access:tenantStoreSearchUpdated,functions:employee-access:tenantSaveProfile`, preservando as funções existentes.
 
 ## Configurar Asaas em sandbox
 

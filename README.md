@@ -2,6 +2,8 @@
 
 Plataforma de restaurantes em Next.js 16, React 19 e TypeScript: vitrine pública, checkout, painel do proprietário, salão e impressão de comandas. O Firebase é compartilhado com os aplicativos de garçom e entregador.
 
+O dashboard do proprietário usa o resumo real de pedidos pela Function `tenantDashboardOverview`. Veja [métricas e validação](docs/dashboard-publicacao-piloto.md) e [o que concluir no seu computador](docs/publicacao-no-computador.md).
+
 ## Executar
 
 Requer Node.js 22 ou superior.

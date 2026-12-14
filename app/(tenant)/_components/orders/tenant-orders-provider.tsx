@@ -139,6 +139,7 @@ export default function TenantOrdersProvider({
       setMessage("");
       try {
         await orderOperation(storeId, action, fields);
+        window.dispatchEvent(new Event("cardap:orders-updated"));
         if (active.current) setMessage(notice);
         await refresh();
         return true;

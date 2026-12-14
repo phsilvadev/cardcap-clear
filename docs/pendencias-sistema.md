@@ -1,6 +1,6 @@
 # Pendências para concluir o sistema Cardap
 
-Atualizado em **03/11/2026**, com base no trabalho realizado até o commit `d97744c`.
+Revisão do dashboard em **14/12/2026**, sobre o código-base `9ac0d55`. Itens antigos de outras áreas precisam de reconferência.
 
 Este checklist reúne o que ainda precisa ser implementado, configurado, publicado ou validado no sistema completo. Ele complementa o [checklist técnico de correções](correction-checklist.md). Os itens de validação não indicam necessariamente uma falha: precisam ser conferidos no ambiente e nos equipamentos reais. Esta lista não substitui uma nova revisão do código.
 
@@ -63,7 +63,8 @@ O código foi testado com provedor simulado. As automações começam desativada
 
 - [ ] Concluir a área do cliente, substituindo comportamentos demonstrativos por dados e operações reais.
 - [ ] Definir e implementar o fluxo real de planos e assinaturas da plataforma.
-- [ ] Substituir os indicadores de exemplo do painel por métricas calculadas a partir dos pedidos reais.
+- [x] Implementar indicadores reais do dashboard do proprietário, preservando o checklist cadastral (14/12/2026; publicação e piloto pendentes).
+- [ ] Publicar `tenantDashboardOverview` e seus índices e validar o resumo com o restaurante piloto.
 - [ ] Conferir que telas, mensagens e documentação identificam corretamente qualquer demonstração restante.
 
 A existência de uma tela visual não significa que o fluxo correspondente esteja concluído ou publicado.
@@ -93,3 +94,5 @@ O push para a `main` não substitui a publicação das Functions, regras e índi
 ## Como acompanhar
 
 Marque cada item somente depois de verificar o resultado correspondente. Ao concluir uma implementação ou validação, registre junto ao item a data e, quando disponível, o commit, ambiente ou evidência do teste. Nunca registre senhas, tokens ou chaves de API neste arquivo.
+
+Os passos restantes no computador do responsável estão no [roteiro de publicação e piloto](publicacao-no-computador.md).

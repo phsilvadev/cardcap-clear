@@ -1,5 +1,7 @@
+import LiveDashboardOverview from "./live-dashboard-overview";
 import StoreReadinessCard from "@/app/(tenant)/_components/onboarding/store-readiness-card";
 export default function DashboardOverview({ storeId }: { storeId?: string }) {
+  if (storeId) return <LiveDashboardOverview storeId={storeId} />;
   return (
     <section
       id={"view-overview"}

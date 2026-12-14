@@ -21,7 +21,7 @@ O comando solicita a chave de forma interativa. Não coloque a Secret Key em var
 Publique a Function e o aplicativo web juntos:
 
 ```sh
-firebase deploy --only functions:publicJoinWaitlist,firestore:indexes --project cardap-e0bf0
+firebase deploy --only functions:employee-access:publicJoinWaitlist,firestore:indexes --project cardap-e0bf0
 ```
 
 A configuração de índices inclui TTL em `waitlistRateLimits.expiresAt` para limpar os contadores antigos. Publique também o aplicativo web pelo fluxo de hospedagem usado pelo projeto e divulgue a URL `/em-breve`.

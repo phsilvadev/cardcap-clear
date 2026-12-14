@@ -11,16 +11,14 @@ for (const width of [1280, 375]) {
       .click();
     await expect(page).toHaveURL("/restaurantes/cadastro");
     await expect(page).toHaveTitle("Cadastrar restaurante — Cardap");
-    await page.getByLabel("Seu nome", { exact: true }).fill("Maria Silva");
+    await page.getByLabel(/^Seu nome(?:\s|$)/).fill("Maria Silva");
     await page
-      .getByLabel("Nome do restaurante", { exact: true })
+      .getByLabel(/^Nome do restaurante(?:\s|$)/)
       .fill("Restaurante de exemplo");
+    await page.getByLabel(/^E-mail(?:\s|$)/).fill("exemplo@example.com");
+    await page.getByLabel(/^Senha(?:\s|$)/).fill("senha-de-exemplo");
     await page
-      .getByLabel("E-mail", { exact: true })
-      .fill("exemplo@example.com");
-    await page.getByLabel("Senha", { exact: true }).fill("senha-de-exemplo");
-    await page
-      .getByLabel("Confirme a senha", { exact: true })
+      .getByLabel(/^Confirme a senha(?:\s|$)/)
       .fill("outra-senha-de-exemplo");
     await page
       .getByRole("button", { name: "Mostrar senhas", exact: true })

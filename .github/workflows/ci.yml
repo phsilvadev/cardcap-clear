@@ -14,6 +14,8 @@ jobs:
       NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: demo-cardap-test.appspot.com
       NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: "123"
       NEXT_PUBLIC_FIREBASE_APP_ID: demo-app-id
+      # Widget and token are intercepted by browser tests.
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: turnstile-test-site-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,4 +56,6 @@ jobs:
           java-version: "21"
       - run: npm ci
       - run: npm install --global firebase-tools@15.34.2
+      - run: npm --prefix firebase/employee-access ci --ignore-scripts
+      - run: firebase emulators:exec --project demo-cardap-test --config firebase.emulators.json --only firestore "node scripts/test-dashboard-emulator.cjs"
       - run: npm run test:menu:rules

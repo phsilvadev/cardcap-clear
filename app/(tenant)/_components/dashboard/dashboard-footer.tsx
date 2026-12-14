@@ -5,7 +5,7 @@ export default function DashboardFooter() {
       <span className={"wordmark"}>
         <BrandLogo />
       </span>
-      <p>{"Área do restaurante · Prévia de gestão"}</p>
+      <p>{"Área do restaurante · Gestão de pedidos"}</p>
     </footer>
   );
 }

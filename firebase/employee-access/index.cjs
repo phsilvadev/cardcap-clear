@@ -1,6 +1,10 @@
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
-const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const {
+  getFirestore,
+  FieldValue,
+  AggregateField,
+} = require("firebase-admin/firestore");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { createAccessLinkHandler } = require("./handler.cjs");
 const { createCustomer } = require("./customer.cjs");
@@ -419,5 +423,19 @@ exports.tenantValidateAsaasAccount = onCall(
     HttpsError,
     timestamp: () => FieldValue.serverTimestamp(),
     environment: process.env.ASAAS_ENVIRONMENT || "sandbox",
+  }),
+);
+
+const { createDashboardOverview } = require("./dashboard-overview.cjs");
+exports.tenantDashboardOverview = onCall(
+  {
+    region: "southamerica-east1",
+    maxInstances: 5,
+    enforceAppCheck: process.env.FUNCTIONS_EMULATOR !== "true",
+  },
+  createDashboardOverview({
+    db: getFirestore(),
+    HttpsError,
+    aggregateFields: AggregateField,
   }),
 );

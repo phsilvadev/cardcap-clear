@@ -117,10 +117,15 @@ async function checkout(page: Page) {
   await expect(page).toHaveURL(/\/carrinho\?store=loja-teste/);
   await page.getByRole("link", { name: "Continuar para entrega" }).click();
   await expect(page).toHaveURL(/\/checkout\?store=loja-teste/);
+  await expect(page.getByLabel("Nome", { exact: true })).toBeEnabled();
   await page.getByLabel("Nome", { exact: true }).fill("Cliente Integração");
   await page.getByLabel("Telefone com DDD").fill("11999990000");
   await page.getByLabel("Endereço completo").fill("Rua Integração, 10");
+  await expect(page.getByLabel("Nome", { exact: true })).toHaveValue(
+    "Cliente Integração",
+  );
   await page.getByRole("button", { name: "Continuar para pagamento" }).click();
+  await expect(page).toHaveURL(/\/pagamento\?store=loja-teste/);
   await expect(page.locator(".commerce-summary")).toContainText("R$ 30,90");
 }
 test("compra real com resposta perdida repete o mesmo envio e cria um único pedido a pagar", async ({
@@ -149,6 +154,7 @@ test("compra real com resposta perdida repete o mesmo envio e cria um único ped
   );
   expect(orders).toHaveLength(1);
   expect(orders[0][1].total).toBe(3090);
+  expect(orders[0][1].customer).toBe("Cliente Integração");
   expect(orders[0][1].paymentStatus).toBe("due_on_fulfillment");
 });
 test("Pix não envia à cozinha antes de confirmação do backend e permite retomar após recarregar", async ({
